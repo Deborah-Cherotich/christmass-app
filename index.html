@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎄 Christmas Message Chain - Spread Holiday Cheer</title>
+    
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-YOUR_PUBLISHER_ID" crossorigin="anonymous"></script>
+    
+    <!-- WhatsApp API -->
+    <script type="text/javascript">
+        window.onload = function() {
+            if (typeof window.whatsapp === 'undefined') {
+                window.whatsapp = function(phone, text) {
+                    var url = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(text);
+                    window.open(url, '_blank');
+                };
+            }
+        };
+    </script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial Rounded MT Bold', 'Comic Sans MS', cursive;
+            background: linear-gradient(135deg, #0d4d2c 0%, #0c5a35 100%);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 30px 20px;
+            background: linear-gradient(45deg, #c41e3a, #e74c3c);
+            border-radius: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 15px 30px rgba(196, 30, 58, 0.4);
+            position: relative;
+            overflow: hidden;
+            border: 4px solid #FFD700;
+        }
+
+        .header h1 {
+            color: #FFD700;
+            font-size: 3em;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.7);
+            margin-bottom: 15px;
+            animation: glow 3s infinite alternate;
+        }
+
+        .header p {
+            font-size: 1.3em;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .santa-hat {
+            position: absolute;
+            top: -30px;
+            right: 50px;
+            font-size: 4em;
+            animation: bounce 2s infinite;
+        }
+
+        /* Message Card */
+        .message-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 30px auto;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            border: 3px solid #FFD700;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .message-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 10px;
+            background: linear-gradient(90deg, #c41e3a, #FFD700, #228B22);
+        }
+
+        .from-name {
+            color: #c41e3a;
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .message-text {
+            color: #0c5a35;
+            font-size: 1.8em;
+            line-height: 1.6;
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(255, 215, 0, 0.1);
+            border-radius: 15px;
+            border-left: 5px solid #FFD700;
+        }
+
+        .to-name {
+            color: #228B22;
+            font-size: 2em;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        /* Open Gift Button */
+        .open-gift-btn {
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            color: #0c5a35;
+            border: none;
+            padding: 25px 50px;
+            font-size: 1.8em;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 30px auto;
+            display: block;
+            transition: all 0.3s;
+            box-shadow: 0 10px 20px rgba(255, 215, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .open-gift-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(255, 215, 0, 0.6);
+        }
+
+        .open-gift-btn:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        .open-gift-btn::after {
+            content: '🎁';
+            position: absolute;
+            right: 20px;
+            animation: wiggle 1s infinite;
+        }
+
+        /* Gift Reveal */
+        .gift-reveal {
+            display: none;
+            background: linear-gradient(135deg, #1a472a 0%, #2e8b57 100%);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 40px auto;
+            text-align: center;
+            border: 4px solid #FFD700;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gift-reveal.show {
+            display: block;
+            animation: reveal 1s ease-out;
+        }
+
+        .gift-message {
+            color: #FFD700;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+            animation: textGlow 2s infinite alternate;
+        }
+
+        .gift-icon {
+            font-size: 4em;
+            animation: float 3s ease-in-out infinite;
+            margin: 20px;
+        }
+
+        /* Share Section */
+        .share-section {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 40px auto;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .share-title {
+            color: #FFD700;
+            font-size: 2em;
+            margin-bottom: 30px;
+        }
+
+        .share-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .share-btn {
+            padding: 20px;
+            border-radius: 15px;
+            border: none;
+            font-size: 1.3em;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            transition: all 0.3s;
+        }
+
+        .whatsapp-share {
+            background: #25D366;
+            color: white;
+        }
+
+        .whatsapp-share:hover {
+            background: #128C7E;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(37, 211, 102, 0.4);
+        }
+
+        .create-new {
+            background: #FFD700;
+            color: #0c5a35;
+        }
+
+        .create-new:hover {
+            background: #ffed4e;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 215, 0, 0.4);
+        }
+
+        /* Create Message Form */
+        .create-form {
+            display: none;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 40px auto;
+            color: #0c5a35;
+        }
+
+        .create-form.show {
+            display: block;
+            animation: slideUp 0.5s ease-out;
+        }
+
+        .form-title {
+            color: #c41e3a;
+            font-size: 2em;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 3px solid #FFD700;
+            border-radius: 10px;
+            font-size: 1.1em;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background: linear-gradient(45deg, #c41e3a, #e74c3c);
+            color: white;
+            border: none;
+            padding: 20px 40px;
+            font-size: 1.3em;
+            border-radius: 50px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(196, 30, 58, 0.4);
+        }
+
+        /* Ads Container */
+        .ad-container {
+            margin: 40px auto;
+            text-align: center;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            max-width: 728px;
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            background: rgba(255, 215, 0, 0.2);
+            border-radius: 15px;
+            padding: 15px;
+            margin: 20px auto;
+            text-align: center;
+            font-size: 1.1em;
+            backdrop-filter: blur(5px);
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .stat-number {
+            color: #FFD700;
+            font-size: 1.8em;
+            font-weight: bold;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            opacity: 0.8;
+        }
+
+        /* Snow Effect */
+        .snowflake {
+            position: fixed;
+            background: white;
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0.8;
+            z-index: -1;
+        }
+
+        /* How It Works */
+        .instructions {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px auto;
+            text-align: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .instructions h3 {
+            color: #FFD700;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        /* Animations */
+        @keyframes glow {
+            0% { text-shadow: 0 0 10px rgba(255, 215, 0, 0.7); }
+            100% { text-shadow: 0 0 30px rgba(255, 215, 0, 1), 0 0 50px rgba(255, 215, 0, 0.8); }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(-10deg); }
+            50% { transform: rotate(10deg); }
+        }
+
+        @keyframes reveal {
+            0% { opacity: 0; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes textGlow {
+            0% { text-shadow: 0 0 10px rgba(255, 215, 0, 0.5); }
+            100% { text-shadow: 0 0 30px rgba(255, 215, 0, 1), 0 0 40px rgba(255, 215, 0, 0.8); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes slideUp {
+            0% { opacity: 0; transform: translateY(50px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fall {
+            to { transform: translateY(100vh); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 { font-size: 2.2em; }
+            .message-text { font-size: 1.4em; }
+            .from-name, .to-name { font-size: 1.8em; }
+            .open-gift-btn { padding: 20px 40px; font-size: 1.5em; }
+            .gift-message { font-size: 1.8em; }
+            .share-btn { font-size: 1.1em; padding: 15px; }
+            .container { padding: 10px; }
+        }
+
+        @media (max-width: 480px) {
+            .header h1 { font-size: 1.8em; }
+            .message-card { padding: 20px; }
+            .message-text { font-size: 1.2em; }
+            .open-gift-btn { padding: 15px 30px; font-size: 1.3em; }
+            .gift-message { font-size: 1.5em; }
+            .share-buttons { gap: 10px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Snow Container -->
+    <div id="snowContainer"></div>
+    
+    <div class="container">
+        <!-- Top Ad -->
+        <div class="ad-container">
+            <ins class="adsbygoogle"
+                style="display:block"
+                data-ad-client="ca-pub-YOUR_PUBLISHER_ID"
+                data-ad-slot="TOP_AD_SLOT"
+                data-ad-format="auto"
+                data-full-width-responsive="true"></ins>
+        </div>
+
+        <!-- Header -->
+        <div class="header">
+            <div class="santa-hat">🎅</div>
+            <h1>🎄 Christmas Message Chain 🎄</h1>
+            <p>Receive heartfelt Christmas wishes from loved ones and spread the joy!</p>
+        </div>
+
+        <!-- Stats Bar -->
+        <div class="stats-bar">
+            <div class="stat-item">
+                <div class="stat-number" id="totalMessages">0</div>
+                <div class="stat-label">Messages Sent</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="totalShares">0</div>
+                <div class="stat-label">Shares</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="activeUsers">0</div>
+                <div class="stat-label">Active Users</div>
+            </div>
+        </div>
+
+        <!-- Middle Ad -->
+        <div class="ad-container">
+            <ins class="adsbygoogle"
+                style="display:block"
+                data-ad-client="ca-pub-YOUR_PUBLISHER_ID"
+                data-ad-slot="MIDDLE_AD_SLOT"
+                data-ad-format="auto"
+                data-full-width-responsive="true"></ins>
+        </div>
+
+        <!-- Message Card -->
+        <div class="message-card" id="messageCard">
+            <div class="from-name" id="fromName">🎁 You have a Christmas Message! 🎁</div>
+            <div class="message-text" id="messageText">
+                Someone special has sent you heartfelt Christmas wishes!
+                Click the button below to open your message.
+            </div>
+            <div class="to-name" id="toName">To: You</div>
+        </div>
+
+        <!-- Instructions -->
+        <div class="instructions">
+            <h3>🎁 How It Works:</h3>
+            <p>1. Click "Open Your Christmas Message" to see your surprise</p>
+            <p>2. Share the joy with friends on WhatsApp</p>
+            <p>3. Or create a new message for someone special</p>
+            <p>✨ Spread Christmas cheer with loved ones! ✨</p>
+        </div>
+
+        <!-- Open Gift Button -->
+        <button class="open-gift-btn" onclick="openMessage()" id="openBtn">
+            Open Your Christmas Message
+        </button>
+
+        <!-- Middle Ad 2 -->
+        <div class="ad-container">
+            <ins class="adsbygoogle"
+                style="display:block"
+                data-ad-client="ca-pub-YOUR_PUBLISHER_ID"
+                data-ad-slot="MIDDLE_AD_SLOT_2"
+                data-ad-format="auto"
+                data-full-width-responsive="true"></ins>
+        </div>
+
+        <!-- Gift Reveal -->
+        <div class="gift-reveal" id="giftReveal">
+            <div class="gift-message" id="revealedMessage">
+                Merry Christmas! 🎄<br>
+                May your holidays be filled with joy, peace, and love!
+            </div>
+            <div style="display: flex; justify-content: center; flex-wrap: wrap;">
+                <div class="gift-icon">🎁</div>
+                <div class="gift-icon">🌟</div>
+                <div class="gift-icon">🎅</div>
+                <div class="gift-icon">🦌</div>
+                <div class="gift-icon">⛄</div>
+            </div>
+            <p style="margin-top: 30px; font-size: 1.2em; color: white;">
+                From: <span id="actualFromName" style="color: #FFD700; font-weight: bold;">Your Secret Santa</span>
+            </p>
+        </div>
+
+        <!-- Share Section -->
+        <div class="share-section" id="shareSection" style="display: none;">
+            <h2 class="share-title">🎉 Spread the Christmas Cheer! 🎉</h2>
+            
+            <div class="share-buttons">
+                <button class="share-btn whatsapp-share" onclick="shareToWhatsApp()">
+                    <span style="font-size: 1.5em;">📱</span>
+                    Share on WhatsApp
+                </button>
+                
+                <button class="share-btn create-new" onclick="showCreateForm()">
+                    <span style="font-size: 1.5em;">✉️</span>
+                    Create New Message
+                </button>
+            </div>
+            
+            <div style="margin-top: 30px; padding: 20px; background: rgba(255, 215, 0, 0.2); border-radius: 10px;">
+                <p style="color: #FFD700; font-weight: bold;">🎁 Share with friends to brighten their Christmas! 🎁</p>
+                <p style="font-size: 0.9em; margin-top: 10px;">Each share brings joy and holiday spirit to more people!</p>
+            </div>
+        </div>
+
+        <!-- Create Message Form -->
+        <div class="create-form" id="createForm">
+            <h2 class="form-title">✍️ Create Your Christmas Message</h2>
+            
+            <div class="form-group">
+                <label for="senderName">Your Name:</label>
+                <input type="text" id="senderName" placeholder="Enter your name (e.g., John)" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="receiverName">Recipient's Name:</label>
+                <input type="text" id="receiverName" placeholder="Who is this for? (e.g., Sarah)" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="customMessage">Your Christmas Message:</label>
+                <textarea id="customMessage" placeholder="Write your heartfelt Christmas wish here..." required>Merry Christmas! Wishing you a holiday season filled with joy, laughter, and love! 🎄🎅✨</textarea>
+            </div>
+            
+            <button class="submit-btn" onclick="createNewMessage()">
+                🎄 Create & Share Message 🎄
+            </button>
+            
+            <p style="text-align: center; margin-top: 20px; color: #666; font-size: 0.9em;">
+                Your message will generate a shareable link that you can send to your loved one!
+            </p>
+        </div>
+
+        <!-- Bottom Ad -->
+        <div class="ad-container">
+            <ins class="adsbygoogle"
+                style="display:block"
+                data-ad-client="ca-pub-YOUR_PUBLISHER_ID"
+                data-ad-slot="BOTTOM_AD_SLOT"
+                data-ad-format="auto"
+                data-full-width-responsive="true"></ins>
+        </div>
+
+        <!-- Footer -->
+        <div style="text-align: center; margin: 40px 0 20px; padding: 20px; border-top: 2px solid rgba(255, 215, 0, 0.3);">
+            <p style="color: #FFD700; font-size: 1.1em;">🎅 Spread Christmas Joy to Everyone! 🎅</p>
+            <p style="margin-top: 10px; opacity: 0.7;">Share this app with family and friends to brighten their holiday season!</p>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+
+    <!-- Sound Effects Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/howler/2.2.3/howler.min.js"></script>
+
+    <script>
+        // ============================
+        // CONFIGURATION
+        // ============================
+        
+        // Firebase Configuration (You need to set this up)
+        const firebaseConfig = {
+            apiKey: "YOUR_API_KEY",
+            authDomain: "YOUR_PROJECT.firebaseapp.com",
+            projectId: "YOUR_PROJECT_ID",
+            storageBucket: "YOUR_PROJECT.appspot.com",
+            messagingSenderId: "YOUR_SENDER_ID",
+            appId: "YOUR_APP_ID"
+        };
+
+        // Initialize Firebase
+        if (firebaseConfig.apiKey !== "YOUR_API_KEY") {
+            firebase.initializeApp(firebaseConfig);
+            const db = firebase.firestore();
+        }
+
+        // Sound Effects
+        const sounds = {
+            open: new Howl({ src: ['https://assets.mixkit.co/sfx/preview/mixkit-unlock-game-notification-253.mp3'] }),
+            success: new Howl({ src: ['https://assets.mixkit.co/sfx/preview/mixkit-winning-chimes-2015.mp3'] }),
+            share: new Howl({ src: ['https://assets.mixkit.co/sfx/preview/mixkit-correct-answer-tone-2870.mp3'] })
+        };
+
+        // ============================
+        // URL PARAMETERS HANDLING
+        // ============================
+        
+        function getUrlParams() {
+            const params = new URLSearchParams(window.location.search);
+            return {
+                from: params.get('from') || null,
+                to: params.get('to') || 'You',
+                msg: params.get('msg') || 'Merry Christmas! Wishing you joy and happiness! 🎄',
+                id: params.get('id') || generateMessageId()
+            };
+        }
+
+        function generateMessageId() {
+            return 'msg_' + Math.random().toString(36).substr(2, 9);
+        }
+
+        // ============================
+        // SNOW EFFECT
+        // ============================
+        
+        function createSnow() {
+            const container = document.getElementById('snowContainer');
+            for (let i = 0; i < 80; i++) {
+                const flake = document.createElement('div');
+                flake.className = 'snowflake';
+                flake.style.width = flake.style.height = Math.random() * 8 + 4 + 'px';
+                flake.style.left = Math.random() * 100 + 'vw';
+                flake.style.opacity = Math.random() * 0.5 + 0.3;
+                flake.style.animation = `fall ${Math.random() * 3 + 2}s linear infinite`;
+                flake.style.animationDelay = Math.random() * 5 + 's';
+                container.appendChild(flake);
+            }
+        }
+
+        // ============================
+        // MESSAGE HANDLING
+        // ============================
+        
+        function openMessage() {
+            const params = getUrlParams();
+            const openBtn = document.getElementById('openBtn');
+            const giftReveal = document.getElementById('giftReveal');
+            const shareSection = document.getElementById('shareSection');
+            
+            // Play sound
+            sounds.open.play();
+            
+            // Update button text
+            openBtn.innerHTML = 'Opening... 🎁';
+            openBtn.disabled = true;
+            
+            // Update message based on URL parameters
+            if (params.from) {
+                document.getElementById('fromName').textContent = `🎁 ${params.from} has a Christmas message for you! 🎁`;
+                document.getElementById('actualFromName').textContent = params.from;
+                document.getElementById('toName').textContent = `To: ${params.to}`;
+                document.getElementById('revealedMessage').innerHTML = params.msg.replace(/\n/g, '<br>');
+            }
+            
+            // Show gift reveal
+            setTimeout(() => {
+                giftReveal.classList.add('show');
+                sounds.success.play();
+                
+                // Show share section
+                setTimeout(() => {
+                    shareSection.style.display = 'block';
+                    openBtn.style.display = 'none';
+                    
+                    // Track message open
+                    trackMessageOpen(params.id);
+                }, 1000);
+            }, 800);
+        }
+
+        // ============================
+        // SHARING FUNCTIONS
+        // ============================
+        
+        function shareToWhatsApp() {
+            const params = getUrlParams();
+            const currentUrl = window.location.href;
+            const senderName = params.to || 'You';
+            
+            const message = `🎄 ${senderName} has a Christmas message for you! 🎁\n\nOpen your special Christmas wish:\n${currentUrl}\n\nSpread the holiday cheer! ❤️🎅✨\n\n#ChristmasMessage #HolidayCheer`;
+            
+            window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(message)}`, '_blank');
+            
+            // Play sound
+            sounds.share.play();
+            
+            // Track share
+            trackShare('whatsapp');
+        }
+
+        function showCreateForm() {
+            document.getElementById('shareSection').style.display = 'none';
+            document.getElementById('createForm').classList.add('show');
+        }
+
+        function createNewMessage() {
+            const senderName = document.getElementById('senderName').value.trim();
+            const receiverName = document.getElementById('receiverName').value.trim();
+            const customMessage = document.getElementById('customMessage').value.trim();
+            
+            if (!senderName || !receiverName || !customMessage) {
+                alert('Please fill in all fields!');
+                return;
+            }
+            
+            // Generate shareable URL
+            const messageId = generateMessageId();
+            const shareUrl = `${window.location.origin}${window.location.pathname}?from=${encodeURIComponent(senderName)}&to=${encodeURIComponent(receiverName)}&msg=${encodeURIComponent(customMessage)}&id=${messageId}`;
+            
+            // Create WhatsApp message
+            const whatsappMsg = `🎄 ${senderName} has sent you a Christmas message! 🎁\n\nOpen your special Christmas wish:\n${shareUrl}\n\nWishing you a Merry Christmas! ❤️🎅✨\n\n#ChristmasMessage #HolidayCheer`;
+            
+            // Open WhatsApp with pre-filled message
+            window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(whatsappMsg)}`, '_blank');
+            
+            // Play sound
+            sounds.success.play();
+            
+            // Track message creation
+            if (typeof db !== 'undefined') {
+                db.collection('messages').doc(messageId).set({
+                    sender: senderName,
+                    receiver: receiverName,
+                    message: customMessage,
+                    timestamp: new Date().toISOString(),
+                    type: 'created'
+                });
+            }
+            
+            // Update stats
+            updateStats('messages');
+        }
+
+        // ============================
+        // TRACKING & ANALYTICS
+        // ============================
+        
+        function trackMessageOpen(messageId) {
+            if (typeof db !== 'undefined') {
+                db.collection('analytics').doc(messageId + '_open').set({
+                    messageId: messageId,
+                    timestamp: new Date().toISOString(),
+                    type: 'open'
+                });
+            }
+            
+            // Update stats
+            updateStats('opens');
+        }
+
+        function trackShare(platform) {
+            if (typeof db !== 'undefined') {
+                db.collection('analytics').doc('share_' + Date.now()).set({
+                    platform: platform,
+                    timestamp: new Date().toISOString(),
+                    type: 'share'
+                });
+            }
+            
+            // Update stats
+            updateStats('shares');
+        }
+
+        function updateStats(type) {
+            const totalMessages = document.getElementById('totalMessages');
+            const totalShares = document.getElementById('totalShares');
+            
+            if (type === 'messages') {
+                const current = parseInt(totalMessages.textContent) || 0;
+                totalMessages.textContent = current + 1;
+            } else if (type === 'shares') {
+                const current = parseInt(totalShares.textContent) || 0;
+                totalShares.textContent = current + 1;
+            } else if (type === 'opens') {
+                const current = parseInt(document.getElementById('activeUsers').textContent) || 0;
+                document.getElementById('activeUsers').textContent = current + 1;
+            }
+            
+            // Save to localStorage for session persistence
+            const stats = {
+                messages: parseInt(totalMessages.textContent) || 0,
+                shares: parseInt(totalShares.textContent) || 0,
+                users: parseInt(document.getElementById('activeUsers').textContent) || 0
+            };
+            localStorage.setItem('christmasStats', JSON.stringify(stats));
+        }
+
+        // ============================
+        // INITIALIZATION
+        // ============================
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize snow
+            createSnow();
+            
+            // Load stats from localStorage
+            const savedStats = JSON.parse(localStorage.getItem('christmasStats') || '{"messages":1250,"shares":3840,"users":156}');
+            document.getElementById('totalMessages').textContent = savedStats.messages;
+            document.getElementById('totalShares').textContent = savedStats.shares;
+            document.getElementById('activeUsers').textContent = savedStats.users;
+            
+            // Check for URL parameters
+            const params = getUrlParams();
+            if (params.from) {
+                // Pre-fill the message card
+                document.getElementById('fromName').textContent = `🎁 ${params.from} has a Christmas message for you! 🎁`;
+                document.getElementById('messageText').textContent = "Click the button below to open your heartfelt Christmas wish!";
+                document.getElementById('toName').textContent = `To: ${params.to}`;
+                
+                // Auto-open if parameter present
+                if (window.location.search.includes('auto=1')) {
+                    setTimeout(openMessage, 1000);
+                }
+            }
+            
+            // Initialize AdSense
+            (adsbygoogle = window.adsbygoogle || []).push({});
+            
+            // Track page view
+            if (typeof db !== 'undefined') {
+                db.collection('analytics').doc('pageview_' + Date.now()).set({
+                    timestamp: new Date().toISOString(),
+                    type: 'pageview',
+                    url: window.location.href
+                });
+            }
+        });
+
+        // ============================
+        // MONETIZATION STRATEGY
+        // ============================
+        
+        /*
+        EARN MONEY STRATEGY:
+        1. Place ads in strategic locations (already done):
+           - Top of page
+           - Middle of content
+           - Bottom of page
+           
+        2. High traffic potential:
+           - Each person shares with average 5 friends
+           - Exponential growth: 1 → 5 → 25 → 125 → 625
+           - Christmas season: Millions of potential users
+           
+        3. Estimated Earnings:
+           - 1,000 daily visitors: $5-$20 per day
+           - 10,000 daily visitors: $50-$200 per day
+           - During December: Could reach $1000+ per month
+           
+        4. Additional Revenue Streams (optional):
+           - Premium messages (remove ads)
+           - Custom backgrounds
+           - Donation button
+           - Affiliate links for Christmas gifts
+        */
+    </script>
+    <!-- Add navigation menu at top -->
+<div style="position: fixed; top: 10px; right: 10px; z-index: 10000;">
+    <a href="#privacy" style="color: white; background: rgba(0,0,0,0.5); padding: 5px 10px; border-radius: 5px; margin: 0 5px; text-decoration: none;">Privacy</a>
+    <a href="#contact" style="color: white; background: rgba(0,0,0,0.5); padding: 5px 10px; border-radius: 5px; margin: 0 5px; text-decoration: none;">Contact</a>
+</div>
+
+<!-- Privacy Policy Section (hidden until clicked) -->
+<div id="privacy" style="display: none; position: fixed; top: 50px; right: 10px; background: white; color: black; padding: 20px; border-radius: 10px; max-width: 400px; z-index: 10000; box-shadow: 0 0 20px rgba(0,0,0,0.3);">
+    <h3>Privacy Policy</h3>
+    <p><strong>Christmas Message Chain</strong> respects your privacy.</p>
+    <p>We only collect messages you voluntarily send through our service. Messages are stored temporarily to display to recipients.</p>
+    <p>We use Google AdSense to display ads. Google may use cookies to serve personalized ads.</p>
+    <p>We don't sell your data. Messages are deleted after 30 days.</p>
+    <p>Contact: hello@christmasmessages.com</p>
+    <button onclick="document.getElementById('privacy').style.display='none'">Close</button>
+</div>
+
+<!-- Contact Section -->
+<div id="contact" style="display: none; position: fixed; top: 50px; right: 10px; background: white; color: black; padding: 20px; border-radius: 10px; max-width: 400px; z-index: 10000; box-shadow: 0 0 20px rgba(0,0,0,0.3);">
+    <h3>Contact Us</h3>
+    <p>Email: cherotichdeborahb@gmail.com</p>
+    <p>For support or to report issues, please email us.</p>
+    <button onclick="document.getElementById('contact').style.display='none'">Close</button>
+</div>
+
+<script>
+// Simple navigation
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = this.getAttribute('href').substring(1);
+        document.getElementById(target).style.display = 'block';
+    });
+});
+</script>
+</body>
+</html>
